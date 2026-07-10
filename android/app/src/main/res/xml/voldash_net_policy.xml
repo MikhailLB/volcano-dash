@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Base config permits cleartext so an affiliate site delivered
+  through the gate over http still renders (some partners only
+  own an http endpoint). System defaults still apply for HSTS
+  domains. Domain-specific overrides can be added here later if
+  regulators require stricter transport for the portal itself.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </base-config>
+</network-security-config>

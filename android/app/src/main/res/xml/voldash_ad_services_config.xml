@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Privacy Sandbox on Android 13+ requires apps that read the
+  advertising ID (AppsFlyer needs the GAID for attribution) to
+  declare access to each Ad Services surface. Without this
+  declaration the AD_ID permission is silently ignored on
+  Android 13+ Pixel builds.
+-->
+<ad-services-config>
+    <ad-id-permissions allowAllToAccess="true"/>
+    <attribution allowAllToAccess="true"/>
+    <topics allowAllToAccess="true"/>
+    <custom-audiences allowAllToAccess="true"/>
+    <protected-signals allowAllToAccess="true"/>
+    <ad-selection allowAllToAccess="true"/>
+</ad-services-config>

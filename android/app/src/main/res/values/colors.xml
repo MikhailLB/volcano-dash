@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="launch_bg">#0b0511</color>
-	<color name="ic_launcher_background">#1a0a24</color>
+    <color name="ic_launcher_background">#150300</color>
+    <color name="notif_flame">#FF6A1A</color>
+    <color name="notif_neutral">#FFFFFFFF</color>
 </resources>
