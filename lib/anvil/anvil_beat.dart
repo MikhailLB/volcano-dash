@@ -172,15 +172,21 @@ class _AnvilBeatState extends State<AnvilBeat>
       debugPrint('[AnvilBeat] persisted phase=$phase carrier=$carrier');
     }
 
-    // Fast offline exit — no carrier + we know where the user
-    // belongs. Ember users see PitOffline; first-run users still
-    // get the native game (contract §7).
+    // Fast offline exit — no carrier, no gate query is possible.
+    //
+    // TZ (2026-07-13): a OneLink install with Wi-Fi disabled MUST
+    // land on PitOffline so the user can re-enable connectivity and
+    // Retry into the gray funnel. Only after Retry produces a live
+    // carrier + a verdict do we ever route into the native game.
+    //
+    // This supersedes the earlier "boot native on offline first
+    // launch" behaviour — it broke the OneLink → gray hand-off for
+    // paid installs that hit the app before Wi-Fi came back.
     if (!carrier) {
-      if (phase == RunPhase.ember) {
-        _pushOffline();
-      } else {
-        _sendToNative();
+      if (kDebugMode) {
+        debugPrint('[AnvilBeat] no carrier (phase=$phase) → PitOffline');
       }
+      _pushOffline();
       return;
     }
 
@@ -210,12 +216,16 @@ class _AnvilBeatState extends State<AnvilBeat>
   }
 
   Future<void> _firstSpark() async {
-    // Contract §7: offline first launch → save nothing and boot
-    // native so users without internet still get the game.
+    // Carrier was up when _run() checked, but the DNS probe here
+    // may still fail (captive portal, VPN handover, DNS hijack).
+    // TZ: any offline state on the first launch must land on
+    // PitOffline so Retry-with-Wi-Fi re-enters the gray funnel.
+    // Do NOT persist any phase — spark remains uncommitted so the
+    // full pipeline runs again on retry.
     final bool live = await widget.pulse.isLive();
     if (!live) {
-      if (kDebugMode) debugPrint('[AnvilBeat] spark: offline → native');
-      _sendToNative();
+      if (kDebugMode) debugPrint('[AnvilBeat] spark: offline → PitOffline');
+      _pushOffline();
       return;
     }
 
